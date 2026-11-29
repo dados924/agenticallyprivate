@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="en" class="dark"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="assets/styles-7JLdIlqP.css" data-precedence="default"/><title>AgenticallyPrivate — Private AI agents. Free setup for anyone.</title><meta name="author" content="AgenticallyPrivate"/><meta property="og:title" content="AgenticallyPrivate — Private AI agents. Free setup for anyone."/><meta property="og:description" content="Step-by-step setup for private, parallel AI agents. No technical background required. Free, pseudonymous, and built for anyone."/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="AgenticallyPrivate — Private AI agents. Free setup for anyone."/><meta name="twitter:description" content="Step-by-step setup for private, parallel AI agents. No technical background required. Free, pseudonymous, and built for anyone."/><meta property="og:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/485cd1b9-9f75-4664-9797-0be281af362a/id-preview-64efbc53--2b464791-8ed4-47f8-b76a-32efc6af7d59.lovable.app-1784178906939.png"/><meta name="twitter:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/485cd1b9-9f75-4664-9797-0be281af362a/id-preview-64efbc53--2b464791-8ed4-47f8-b76a-32efc6af7d59.lovable.app-1784178906939.png"/><meta name="description" content="Step-by-step setup for private, parallel AI agents. No technical background required. Free, pseudonymous, and built for anyone."/><link rel="modulepreload" href="assets/index-CmBIc6XA.js"/><link rel="modulepreload" href="https://agenticallyprivate.pages.dev/assets/routes-BH9JEHVi.js"/><link rel="modulepreload" href="https://agenticallyprivate.pages.dev/assets/SiteChrome-B7MCpDbM.js"/><link rel="modulepreload" href="https://agenticallyprivate.pages.dev/assets/terminal-BrCcdpWy.js"/><link rel="modulepreload" href="https://agenticallyprivate.pages.dev/assets/arrow-right-DCwJXls9.js"/><link rel="modulepreload" href="https://agenticallyprivate.pages.dev/assets/puzzle-s16NWumy.js"/><link rel="icon" href="favicon.ico" type="image/x-icon"/>
+<style>
+	#lovable-badge {
+		--badge-bg: #1b1b1b;
+		--badge-text: #c5c1b9;
+		--badge-text-hover: #dcdad5;
+		--badge-radius: 6px;
+		--badge-padding: 8px;
+		--badge-gap: 6px;
+		--badge-shadow: 
+			0 0 0 1px rgba(0, 0, 0, 0.88),
+			0 1px 0 0 rgba(0, 0, 0, 0.04),
+			0 2px 2px -1px rgba(0, 0, 0, 0.08),
+			0 4px 4px -2px rgba(0, 0, 0, 0.08),
+			0 8px 8px -4px rgba(0, 0, 0, 0.08),
+			0 16px 16px -8px rgba(0, 0, 0, 0.08);
+		--badge-transition-duration: 0.2s;
+		--badge-transition-easing: cubic-bezier(0.16, 1, 0.32, 1);
+		--focus-color: #575ECF;
+		--focus-offset: 2px;
+		--focus-width: 2px;
+		
+		position: fixed;
+		bottom: 12px;
+		right: 12px;
+		height: 24px;
+		display: flex;
+		align-items: center;
+		z-index: 1000000;
+		background-color: var(--badge-bg) !important;
+		color: var(--badge-text) !important;
+		border-radius: var(--badge-radius);
+		box-shadow: var(--badge-shadow) !important;
+		font-size: 12px;
+		font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+		font-weight: 400 !important;
+		text-transform: none !important;
+		font-feature-settings: normal !important;
+		transform: translateZ(0);
+		will-change: transform, opacity;
+		transition: opacity var(--badge-transition-duration) var(--badge-transition-easing);
+	}
+
+	#lovable-badge.closing {
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	#lovable-badge-cta {
+		display: flex;
+		align-items: baseline;
+		gap: var(--badge-gap);
+		box-sizing: border-box;
+		padding: 4px var(--badge-padding) 0;
+		height: 100%;
+		color: inherit;
+		text-decoration: none;
+		white-space: nowrap;
+		border-radius: var(--badge-radius) 0 0 var(--badge-radius);
+		transition: 
+			background-color var(--badge-transition-duration) ease,
+			color var(--badge-transition-duration) ease,
+			transform 0.1s ease;
+	}
+
+	#lovable-badge-cta:hover {
+		background: rgba(255, 255, 255, 0.04);
+		color: var(--badge-text-hover);
+	}
+
+	#lovable-badge-cta:active {
+		transform: scale(0.98);
+	}
+
+	#lovable-badge-cta:focus {
+		outline: none;
+	}
+
+	#lovable-badge-cta:focus-visible {
+		outline: var(--focus-width) solid var(--focus-color);
+		outline-offset: var(--focus-offset);
+		z-index: 1;
+	}
+
+	#lovable-badge-text {
+		line-height: 1;
+	}
+
+	/* The wordmark baseline sits at y=12 of the 16px logo; an empty 12px box
+	   makes that the flex baseline so the text aligns to it on any system font. */
+	#lovable-badge-logo {
+		position: relative;
+		display: block;
+		width: 52px;
+		height: 12px;
+	}
+
+	#lovable-badge-logo svg {
+		position: absolute;
+		top: 0;
+		left: 0;
+	}
+
+	#lovable-badge-divider {
+		width: 1px;
+		height: 24px;
+		background-color: rgba(255, 255, 255, 0.04);
+		flex-shrink: 0;
+	}
+
+	#lovable-badge-close {
+		width: 24px;
+		height: 24px;
+		min-width: 24px;
+		min-height: 24px;
+		cursor: pointer;
+		background: none;
+		border: none;
+		padding: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 0 var(--badge-radius) var(--badge-radius) 0;
+		flex-shrink: 0;
+		transition: 
+			background-color var(--badge-transition-duration) ease,
+			transform 0.1s ease;
+	}
+
+	#lovable-badge-close:hover {
+		background: rgba(255, 255, 255, 0.04);
+	}
+
+	#lovable-badge-close:active {
+		transform: scale(0.92);
+	}
+
+	#lovable-badge-close:focus {
+		outline: none;
+	}
+
+	#lovable-badge-close:focus-visible {
+		outline: var(--focus-width) solid var(--focus-color);
+		outline-offset: calc(var(--focus-offset) * -1);
+		z-index: 1;
+	}
+
+	#lovable-badge-close svg path {
+		fill: var(--badge-text);
+		transition: fill var(--badge-transition-duration) ease;
+	}
+
+	#lovable-badge-close:hover svg path {
+		fill: var(--badge-text-hover);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		#lovable-badge,
+		#lovable-badge-cta,
+		#lovable-badge-close,
+		#lovable-badge-close svg path {
+			transition: none;
+		}
+		
+		#lovable-badge-cta:active,
+		#lovable-badge-close:active {
+			transform: none;
+		}
+	}
+
+	@media (prefers-contrast: high) {
+		#lovable-badge {
+			--badge-bg: #000;
+			--badge-text: #fff;
+			--badge-text-hover: #fff;
+			border: 2px solid currentColor;
+		}
+		
+		#lovable-badge-cta:focus-visible,
+		#lovable-badge-close:focus-visible {
+			outline-width: 3px;
+		}
+	}
+</style>
+<script defer src="__l5e/events.b979ee024b15adfd.js" data-artifact-kind="dwl_content_hash" data-artifact-id="6113ae64db1535c65fb9af4ce5b0962855c9d00c93862a773bc17fbb4d574956" data-commit-sha="9b39a356df5e88d97017ea69ff057b9cfa4ffa3b" data-context-token="v1.eyJwcm9qZWN0X2lkIjoibG92cF81bncycG1mczdkOHM2OXJwMnByeDZrYjMzcyIsImFydGlmYWN0X2tpbmQiOiJkd2xfY29udGVudF9oYXNoIiwiYXJ0aWZhY3RfaWQiOiI2MTEzYWU2NGRiMTUzNWM2NWZiOWFmNGNlNWIwOTYyODU1YzlkMDBjOTM4NjJhNzczYmMxN2ZiYjRkNTc0OTU2IiwiY29tbWl0X3NoYSI6IjliMzlhMzU2ZGY1ZTg4ZDk3MDE3ZWE2OWZmMDU3YjljZmE0ZmZhM2IiLCJleHAiOjE3OTc5NzI4ODJ9.61ZOA3QXLfoymNo2tJCeWnOSOaiBXQBXn0rsOKUH2oE" data-autocapture="1" data-consent="1"></script></head><body><!--$--><div class="min-h-screen bg-background text-foreground"><header class="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur"><div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3"><a class="flex items-center gap-2 active" href="index.html" data-status="active" aria-current="page"><div class="relative inline-flex items-center justify-center" style="width:28px;height:28px" aria-hidden="true"><span class="absolute inset-0 rounded-full border border-primary/40 animate-privacy-pulse" style="animation-delay:0s"></span><span class="absolute inset-0 rounded-full border border-primary/30 animate-privacy-pulse" style="animation-delay:1s"></span><span class="absolute inset-0 rounded-full border border-primary/20 animate-privacy-pulse" style="animation-delay:2s"></span><span class="relative h-3 w-3 rounded-full bg-primary shadow-[0_0_20px_rgba(0,229,195,0.7)]"></span></div><span class="font-display text-base font-semibold tracking-tight">Agentically<span class="text-gradient">Private</span></span></a><nav class="hidden items-center gap-1 md:flex"><a href="https://agenticallyprivate.pages.dev/guides" class="rounded-md px-3 py-1.5 text-sm text-muted-foreground transition hover:bg-surface hover:text-foreground">Tool Guides</a><a href="https://agenticallyprivate.pages.dev/learn" class="rounded-md px-3 py-1.5 text-sm text-muted-foreground transition hover:bg-surface hover:text-foreground">Learn</a><a href="https://agenticallyprivate.pages.dev/templates" class="rounded-md px-3 py-1.5 text-sm text-muted-foreground transition hover:bg-surface hover:text-foreground">Templates</a><a href="https://agenticallyprivate.pages.dev/my-templates" class="rounded-md px-3 py-1.5 text-sm text-muted-foreground transition hover:bg-surface hover:text-foreground">My Templates</a><a href="https://agenticallyprivate.pages.dev/setup" class="rounded-md px-3 py-1.5 text-sm text-muted-foreground transition hover:bg-surface hover:text-foreground">Setup</a><a href="https://agenticallyprivate.pages.dev/setup" class="ml-2 inline-flex items-center rounded-md bg-primary px-3.5 py-1.5 text-sm font-semibold text-primary-foreground transition hover:brightness-110">Start Setup</a></nav><button class="rounded-md p-2 text-muted-foreground md:hidden" aria-label="Toggle menu"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu h-5 w-5" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button></div></header><section class="relative overflow-hidden"><div class="pointer-events-none absolute inset-0 [background:radial-gradient(60%_50%_at_50%_10%,rgba(0,229,195,0.10),transparent_70%)]"></div><div class="mx-auto flex min-h-[86vh] max-w-4xl flex-col items-center justify-center px-4 py-24 text-center"><div class="relative inline-flex items-center justify-center mb-10" style="width:140px;height:140px" aria-hidden="true"><span class="absolute inset-0 rounded-full border border-primary/40 animate-privacy-pulse" style="animation-delay:0s"></span><span class="absolute inset-0 rounded-full border border-primary/30 animate-privacy-pulse" style="animation-delay:1s"></span><span class="absolute inset-0 rounded-full border border-primary/20 animate-privacy-pulse" style="animation-delay:2s"></span><span class="relative h-3 w-3 rounded-full bg-primary shadow-[0_0_20px_rgba(0,229,195,0.7)]"></span></div><h1 class="font-display text-5xl font-bold tracking-tight md:text-7xl">Agentically<span class="text-gradient">Private</span></h1><p class="mt-6 max-w-2xl font-display text-2xl font-semibold md:text-3xl">Your AI agents. Running 24/7.<br/>Answering to no one but you.</p><p class="mt-5 max-w-xl text-base text-muted-foreground md:text-lg">Step-by-step setup for private, parallel AI agents — no technical background required. Free, open, and built for anyone.</p><div class="mt-10 flex flex-col gap-3 sm:flex-row"><a href="https://agenticallyprivate.pages.dev/setup" class="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:brightness-110">Set Up My Agents <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a href="https://agenticallyprivate.pages.dev/learn" class="inline-flex items-center justify-center rounded-md border border-primary/60 px-6 py-3 text-sm font-semibold text-primary transition hover:bg-primary/10">Learn How It Works</a></div></div></section><section class="border-t border-border bg-surface/40"><div class="mx-auto grid max-w-6xl gap-6 px-4 py-20 md:grid-cols-3"><div class="bg-panel p-6"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-lock h-6 w-6 text-primary" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><h3 class="mt-4 font-display text-xl font-semibold">AI knows too much</h3><p class="mt-2 text-sm text-muted-foreground">Every prompt you send to a cloud AI trains their model, builds your profile, and belongs to their servers.</p></div><div class="bg-panel p-6"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wallet h-6 w-6 text-primary" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg><h3 class="mt-4 font-display text-xl font-semibold">Agents cost too much</h3><p class="mt-2 text-sm text-muted-foreground">Most agent setups require expensive APIs, subscriptions, or developer skills most people don&#x27;t have.</p></div><div class="bg-panel p-6"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-puzzle h-6 w-6 text-primary" aria-hidden="true"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"></path></svg><h3 class="mt-4 font-display text-xl font-semibold">Setup is a wall</h3><p class="mt-2 text-sm text-muted-foreground">Between MCP servers, API keys, model routing, and system prompts — most people never get past the first step.</p></div></div></section><section class="mx-auto max-w-6xl px-4 py-24"><h2 class="text-center font-display text-3xl font-bold md:text-4xl">We remove every barrier. <span class="text-gradient">Here&#x27;s how.</span></h2><div class="mt-12 grid gap-4 md:grid-cols-2"><div class="left-accent bg-panel p-6"><div class="flex items-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-x h-5 w-5 text-primary" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="17" x2="22" y1="8" y2="13"></line><line x1="22" x2="17" y1="8" y2="13"></line></svg><h3 class="font-display text-lg font-semibold">Throwaway accounts</h3></div><p class="mt-2 text-sm text-muted-foreground">We show you exactly how to create pseudonymous accounts so nothing traces back to you.</p></div><div class="left-accent bg-panel p-6"><div class="flex items-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-off h-5 w-5 text-primary" aria-hidden="true"><path d="m2 2 20 20"></path><path d="M5 5a1 1 0 0 0-1 1v7c0 5 3.5 7.5 7.67 8.94a1 1 0 0 0 .67.01c2.35-.82 4.48-1.97 5.9-3.71"></path><path d="M9.309 3.652A12.252 12.252 0 0 0 11.24 2.28a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1v7a9.784 9.784 0 0 1-.08 1.264"></path></svg><h3 class="font-display text-lg font-semibold">PII scrubbing</h3></div><p class="mt-2 text-sm text-muted-foreground">Before any of your data touches an AI, we walk you through removing personal info using Microsoft Presidio.</p></div><div class="left-accent bg-panel p-6"><div class="flex items-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap h-5 w-5 text-primary" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg><h3 class="font-display text-lg font-semibold">Free models, no API required</h3></div><p class="mt-2 text-sm text-muted-foreground">We route you to free local or OpenRouter models. Bring your own key if you want — totally optional.</p></div><div class="left-accent bg-panel p-6"><div class="flex items-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mouse-pointer-click h-5 w-5 text-primary" aria-hidden="true"><path d="M14 4.1 12 6"></path><path d="m5.1 8-2.9-.8"></path><path d="m6 12-1.9 2"></path><path d="M7.2 2.2 8 5.1"></path><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"></path></svg><h3 class="font-display text-lg font-semibold">Click-by-click guidance</h3></div><p class="mt-2 text-sm text-muted-foreground">No assumptions. Every step has screenshots, code blocks, and plain-English explanations.</p></div></div></section><section class="border-t border-border bg-surface/40"><div class="mx-auto max-w-6xl px-4 py-24"><h2 class="text-center font-display text-3xl font-bold md:text-4xl">Works on your setup — <span class="text-gradient">whatever it is.</span></h2><div class="mt-12 grid gap-4 sm:grid-cols-2"><a href="https://agenticallyprivate.pages.dev/setup" class="group flex items-start gap-4 rounded-lg border border-border bg-background p-6 transition hover:border-primary/60 hover:bg-surface"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-monitor h-8 w-8 shrink-0 text-primary" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg><div><h3 class="font-display text-lg font-semibold">Windows (Sandbox)</h3><p class="mt-1 text-sm text-muted-foreground">Windows 10/11 Pro built-in isolated environment.</p></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right ml-auto h-4 w-4 shrink-0 self-center text-text-muted transition group-hover:text-primary" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a href="https://agenticallyprivate.pages.dev/setup" class="group flex items-start gap-4 rounded-lg border border-border bg-background p-6 transition hover:border-primary/60 hover:bg-surface"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-terminal h-8 w-8 shrink-0 text-primary" aria-hidden="true"><path d="M12 19h8"></path><path d="m4 17 6-6-6-6"></path></svg><div><h3 class="font-display text-lg font-semibold">Linux</h3><p class="mt-1 text-sm text-muted-foreground">Ubuntu 22.04+ or WSL2 — fully local &amp; free.</p></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right ml-auto h-4 w-4 shrink-0 self-center text-text-muted transition group-hover:text-primary" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a href="https://agenticallyprivate.pages.dev/setup" class="group flex items-start gap-4 rounded-lg border border-border bg-background p-6 transition hover:border-primary/60 hover:bg-surface"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-smartphone h-8 w-8 shrink-0 text-primary" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg><div><h3 class="font-display text-lg font-semibold">Android</h3><p class="mt-1 text-sm text-muted-foreground">Secondhand Pixel + Termux + Ollama.</p></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right ml-auto h-4 w-4 shrink-0 self-center text-text-muted transition group-hover:text-primary" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a href="https://agenticallyprivate.pages.dev/setup" class="group flex items-start gap-4 rounded-lg border border-border bg-background p-6 transition hover:border-primary/60 hover:bg-surface"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-apple h-8 w-8 shrink-0 text-primary" aria-hidden="true"><path d="M12 6.528V3a1 1 0 0 1 1-1h0"></path><path d="M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21"></path></svg><div><h3 class="font-display text-lg font-semibold">iPhone / iOS</h3><p class="mt-1 text-sm text-muted-foreground">Free OpenRouter models + Shortcuts.</p></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right ml-auto h-4 w-4 shrink-0 self-center text-text-muted transition group-hover:text-primary" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div></section><section class="mx-auto max-w-6xl px-4 py-24"><p class="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Tool &amp; Source Guides</p><div class="mt-3 flex flex-col gap-6 md:flex-row md:items-end md:justify-between"><div><h2 class="font-display text-3xl font-bold md:text-4xl">We don&#x27;t just tell you which tools to use.<!-- --> <span class="text-gradient">We teach you every one of them.</span></h2><p class="mt-3 max-w-2xl text-muted-foreground">Ollama, OpenRouter, Claude, GPT, Hugging Face, Google AI Edge, LTX Studio, OpenClaw, Hermes, buzzai.cc — each gets its own start-to-finish guide: what it is, why it&#x27;s here, a click-by-click walkthrough, curated deeper reading, and a bridge straight back into your setup.</p></div><a href="https://agenticallyprivate.pages.dev/guides" class="inline-flex shrink-0 items-center gap-2 rounded-md border border-primary/60 px-5 py-2.5 text-sm font-semibold text-primary transition hover:bg-primary/10">Browse all guides <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div><div class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"><a href="https://agenticallyprivate.pages.dev/guides/ollama" class="group rounded-xl border border-border bg-surface/70 p-5 backdrop-blur transition hover:border-primary/50 hover:bg-surface"><div class="flex items-center justify-between"><h3 class="font-display text-lg font-semibold">Ollama</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4 text-text-muted transition group-hover:text-primary" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></div><p class="mt-2 text-sm text-muted-foreground">Run real models on your own machine. Nothing leaves.</p><p class="mt-4 text-[11px] uppercase tracking-wider text-text-muted">Beginner · 15 min</p></a><a href="https://agenticallyprivate.pages.dev/guides/openrouter" class="group rounded-xl border border-border bg-surface/70 p-5 backdrop-blur transition hover:border-primary/50 hover:bg-surface"><div class="flex items-center justify-between"><h3 class="font-display text-lg font-semibold">OpenRouter</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4 text-text-muted transition group-hover:text-primary" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></div><p class="mt-2 text-sm text-muted-foreground">One key, dozens of models — including free ones.</p><p class="mt-4 text-[11px] uppercase tracking-wider text-text-muted">Beginner · 10 min</p></a><a href="https://agenticallyprivate.pages.dev/guides/google-ai-edge" class="group rounded-xl border border-border bg-surface/70 p-5 backdrop-blur transition hover:border-primary/50 hover:bg-surface"><div class="flex items-center justify-between"><h3 class="font-display text-lg font-semibold">Google AI Edge</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4 text-text-muted transition group-hover:text-primary" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></div><p class="mt-2 text-sm text-muted-foreground">AI on the phone itself, with the radio off.</p><p class="mt-4 text-[11px] uppercase tracking-wider text-text-muted">Intermediate · 20 min</p></a><a href="https://agenticallyprivate.pages.dev/guides/claude" class="group rounded-xl border border-border bg-surface/70 p-5 backdrop-blur transition hover:border-primary/50 hover:bg-surface"><div class="flex items-center justify-between"><h3 class="font-display text-lg font-semibold">Claude</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4 text-text-muted transition group-hover:text-primary" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></div><p class="mt-2 text-sm text-muted-foreground">Long documents, careful reasoning, native tool use.</p><p class="mt-4 text-[11px] uppercase tracking-wider text-text-muted">Beginner · 10 min</p></a><a href="https://agenticallyprivate.pages.dev/guides/openclaw" class="group rounded-xl border border-border bg-surface/70 p-5 backdrop-blur transition hover:border-primary/50 hover:bg-surface"><div class="flex items-center justify-between"><h3 class="font-display text-lg font-semibold">OpenClaw</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4 text-text-muted transition group-hover:text-primary" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></div><p class="mt-2 text-sm text-muted-foreground">The harness that lets an agent actually do things.</p><p class="mt-4 text-[11px] uppercase tracking-wider text-text-muted">Advanced · 25 min</p></a><a href="https://agenticallyprivate.pages.dev/guides/hermes" class="group rounded-xl border border-border bg-surface/70 p-5 backdrop-blur transition hover:border-primary/50 hover:bg-surface"><div class="flex items-center justify-between"><h3 class="font-display text-lg font-semibold">Hermes</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4 text-text-muted transition group-hover:text-primary" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></div><p class="mt-2 text-sm text-muted-foreground">Open models tuned to obey prompts and call tools.</p><p class="mt-4 text-[11px] uppercase tracking-wider text-text-muted">Intermediate · 15 min</p></a></div></section><section class="mx-auto max-w-6xl px-4 py-24"><div class="relative overflow-hidden rounded-xl border border-primary/30 bg-[linear-gradient(135deg,rgba(0,229,195,0.10),rgba(107,127,255,0.10))] p-12 text-center"><div class="relative inline-flex items-center justify-center mx-auto mb-6" style="width:80px;height:80px" aria-hidden="true"><span class="absolute inset-0 rounded-full border border-primary/40 animate-privacy-pulse" style="animation-delay:0s"></span><span class="absolute inset-0 rounded-full border border-primary/30 animate-privacy-pulse" style="animation-delay:1s"></span><span class="absolute inset-0 rounded-full border border-primary/20 animate-privacy-pulse" style="animation-delay:2s"></span><span class="relative h-3 w-3 rounded-full bg-primary shadow-[0_0_20px_rgba(0,229,195,0.7)]"></span></div><h2 class="font-display text-3xl font-bold md:text-4xl">Ready to disappear from the data economy?</h2><p class="mx-auto mt-3 max-w-lg text-muted-foreground">~20 minutes to a private, always-on agent you fully control.</p><a href="https://agenticallyprivate.pages.dev/setup" class="mt-8 inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:brightness-110">Start Free Setup <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></section><footer class="mt-24 border-t border-border bg-surface/60"><div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-4"><div class="md:col-span-2"><a class="flex items-center gap-2 active" href="index.html" data-status="active" aria-current="page"><div class="relative inline-flex items-center justify-center" style="width:36px;height:36px" aria-hidden="true"><span class="absolute inset-0 rounded-full border border-primary/40 animate-privacy-pulse" style="animation-delay:0s"></span><span class="absolute inset-0 rounded-full border border-primary/30 animate-privacy-pulse" style="animation-delay:1s"></span><span class="absolute inset-0 rounded-full border border-primary/20 animate-privacy-pulse" style="animation-delay:2s"></span><span class="relative h-3 w-3 rounded-full bg-primary shadow-[0_0_20px_rgba(0,229,195,0.7)]"></span></div><span class="font-display text-lg font-semibold tracking-tight">Agentically<span class="text-gradient">Private</span></span></a><p class="mt-3 max-w-sm text-sm text-muted-foreground">Your AI agents. Running 24/7. Answering to no one but you.</p></div><div><h4 class="mb-3 text-xs font-semibold uppercase tracking-wider text-text-muted">Product</h4><ul class="space-y-2 text-sm"><li><a href="https://agenticallyprivate.pages.dev/setup" class="hover:text-primary">Setup</a></li><li><a href="https://agenticallyprivate.pages.dev/guides" class="hover:text-primary">Tool &amp; Source Guides</a></li><li><a href="https://agenticallyprivate.pages.dev/learn" class="hover:text-primary">Learn</a></li><li><a href="https://agenticallyprivate.pages.dev/templates" class="hover:text-primary">Templates</a></li><li><a href="https://github.com" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1.5 hover:text-primary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github h-3.5 w-3.5" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg> GitHub</a></li></ul></div><div><h4 class="mb-3 text-xs font-semibold uppercase tracking-wider text-text-muted">Privacy</h4><p class="text-sm text-muted-foreground">AgenticallyPrivate collects no personal data. Your session ID is stored only in your browser.</p><p class="mt-3 text-xs text-text-muted">Built open-source. Free forever.</p></div></div></footer></div><script>(function(a,f){let l;try{l=JSON.parse(sessionStorage.getItem(a)||"{}")}catch{return}const n=l?.[f||history.state?.__TSR_key];let c=!1;for(const t in n){const e=n[t],o=e?.scrollX,s=e?.scrollY;if(Number.isFinite(o)&&Number.isFinite(s)){if(t==="window")scrollTo(o,s),c=!0;else if(t)try{const r=document.querySelector(t);r&&(r.scrollLeft=o,r.scrollTop=s)}catch{}}}if(c)return;const i=location.hash.slice(1);if(i){const t=history.state?.__hashScrollIntoViewOptions??!0;if(t){const e=document.getElementById(i);e&&e.scrollIntoView(t)}return}scrollTo(0,0)})("tsr-scroll-restoration-v1_3");document.currentScript.remove()</script><!--/$--><script class="$tsr" id="$tsr-stream-barrier">(self.$R=self.$R||{})["tsr"]=[];self.$_TSR={h(){this.hydrated=!0,this.c()},e(){this.streamEnded=!0,this.c()},c(){this.hydrated&&this.streamEnded&&(delete self.$_TSR,delete self.$R.tsr)},p(e){this.initialized?e():this.buffer.push(e)},buffer:[]};$_TSR.router=($R=>$R[0]={manifest:$R[1]={routes:$R[2]={__root__:$R[3]={preloads:$R[4]=["/assets/index-CmBIc6XA.js"],scripts:$R[5]=[$R[6]={attrs:$R[7]={type:"module",async:!0,src:"/assets/index-CmBIc6XA.js"}}]},"/":$R[8]={preloads:$R[9]=["/assets/routes-BH9JEHVi.js","/assets/SiteChrome-B7MCpDbM.js","/assets/terminal-BrCcdpWy.js","/assets/arrow-right-DCwJXls9.js","/assets/puzzle-s16NWumy.js"]}}},matches:$R[10]=[$R[11]={i:"__root__ ",u:1795380882629,s:"success",ssr:!0},$R[12]={i:"  ",u:1795380882663,s:"success",ssr:!0}],lastMatchId:"  "})($R["tsr"]);$_TSR.e();document.currentScript.remove()</script><script type="module" async="" src="assets/index-CmBIc6XA.js"></script>
+<aside
+	id="lovable-badge"
+	role="complementary"
+	dir="ltr"
+	lang="en"
+	aria-label="Edit with Lovable">
+	<a
+		id="lovable-badge-cta" 
+		target="_blank" 
+		href="https://lovable.dev/projects/lovp_5nw2pmfs7d8s69rp2prx6kb33s?utm_source=lovable-badge"
+		rel="noopener nofollow"
+		aria-label="Edit with Lovable">
+		<span id="lovable-badge-text">Edit with</span>
+		<span id="lovable-badge-logo"><svg xmlns="http://www.w3.org/2000/svg" width="52" height="16" fill="none" viewBox="0 0 52 16">
+  <path fill="#FCFBF8" fill-rule="evenodd" d="M20.318 5.25c.643 0 1.206.14 1.69.418a2.81 2.81 0 0 1 1.118 1.191c.266.513.4 1.115.4 1.807s-.134 1.296-.4 1.812a2.81 2.81 0 0 1-1.118 1.193c-.484.278-1.047.418-1.69.418s-1.208-.14-1.695-.418a2.85 2.85 0 0 1-1.125-1.193c-.262-.516-.393-1.12-.393-1.812s.131-1.294.393-1.807a2.848 2.848 0 0 1 1.125-1.191c.487-.279 1.052-.418 1.695-.418Zm0 1.425c-.27 0-.504.076-.7.228-.193.147-.34.37-.443.67-.102.295-.153.66-.153 1.093 0 .435.05.801.153 1.1.102.3.25.524.443.676.196.147.43.22.7.22.27 0 .502-.073.694-.22.193-.152.341-.375.443-.67.103-.299.153-.667.153-1.106 0-.65-.112-1.145-.337-1.481a1.08 1.08 0 0 0-.953-.51ZM32.7 5.25c.61 0 1.127.1 1.549.3.422.197.74.48.953.849.217.368.325.809.325 1.32v2.704c0 .29.02.562.062.812.044.245.108.4.19.466V12h-1.935a5.895 5.895 0 0 1-.105-.684 7.745 7.745 0 0 1-.02-.228 2.293 2.293 0 0 1-.151.203c-.205.242-.47.437-.793.584-.32.143-.685.215-1.094.215-.406 0-.77-.08-1.094-.24a1.845 1.845 0 0 1-.756-.682 1.984 1.984 0 0 1-.27-1.045c0-.606.178-1.069.535-1.388.356-.324.87-.534 1.542-.633l1.125-.16c.225-.032.403-.074.534-.123a.622.622 0 0 0 .288-.196.549.549 0 0 0 .093-.327.65.65 0 0 0-.11-.367.702.702 0 0 0-.32-.27c-.14-.07-.31-.105-.51-.105-.32 0-.576.083-.768.251-.193.164-.298.39-.314.676h-1.923c.016-.434.147-.82.393-1.155.25-.34.596-.604 1.039-.792.442-.189.954-.283 1.535-.283Zm.99 3.498a.98.98 0 0 1-.215.14 2.49 2.49 0 0 1-.584.178l-.473.092c-.315.061-.553.156-.713.283-.155.127-.233.305-.233.534 0 .23.084.412.252.547.168.135.383.203.645.203s.494-.058.694-.173c.201-.118.355-.282.461-.49.11-.21.166-.448.166-.714v-.6Zm4.526-2.375c.065-.125.138-.243.221-.349.197-.25.437-.44.719-.571.282-.135.6-.203.952-.203.528 0 .988.138 1.377.412.389.275.688.67.896 1.186.21.512.314 1.12.314 1.824 0 .7-.107 1.309-.32 1.825-.213.512-.518.906-.915 1.18-.393.275-.854.412-1.383.412-.352 0-.667-.062-.946-.184a1.832 1.832 0 0 1-.7-.554 2.2 2.2 0 0 1-.234-.383V12h-1.843V3h1.862v3.373Zm1.284.296c-.274 0-.51.085-.707.253-.192.163-.338.397-.436.7a3.376 3.376 0 0 0-.148 1.05c0 .406.05.759.148 1.058.098.299.243.53.436.694.197.164.433.246.707.246.279 0 .512-.082.7-.246.193-.164.336-.395.43-.694.099-.3.148-.652.148-1.058 0-.405-.05-.757-.147-1.056-.095-.299-.238-.53-.43-.694a1.015 1.015 0 0 0-.7-.253Zm9.416-1.419c.602 0 1.136.131 1.604.393.466.262.829.643 1.086 1.143.263.5.394 1.097.394 1.794 0 .25-.002.449-.006.596H47.51c.018.288.071.538.164.75a1.3 1.3 0 0 0 .491.596c.214.13.465.196.757.196.319 0 .583-.082.792-.246.209-.167.34-.403.393-.706h1.862a2.48 2.48 0 0 1-.485 1.235 2.54 2.54 0 0 1-1.051.805c-.439.188-.949.283-1.53.283-.655 0-1.225-.125-1.708-.375a2.672 2.672 0 0 1-1.13-1.143c-.267-.508-.4-1.137-.4-1.887 0-.712.14-1.327.418-1.843a2.86 2.86 0 0 1 1.155-1.186c.491-.27 1.051-.405 1.678-.405Zm-.044 1.345c-.274 0-.516.068-.725.203a1.29 1.29 0 0 0-.479.59 2.045 2.045 0 0 0-.132.498h2.562a1.873 1.873 0 0 0-.138-.602 1.061 1.061 0 0 0-.418-.516 1.243 1.243 0 0 0-.67-.173Z" clip-rule="evenodd"/>
+  <path fill="#FCFBF8" d="m26.605 9.995 1.342-4.566h1.924L27.628 12h-2.07l-2.33-6.57h1.98l1.397 4.565Zm-13.013.143h2.256c1.632 0 1.421 1.837 1.418 1.861h-5.603V3h1.93v7.138Zm31.516 1.861h-1.862V3h1.862v8.999Z"/>
+  <path fill="url(#a)" fill-rule="evenodd" d="M2.7 3c1.492 0 2.7 1.192 2.7 2.663v1.012h.9c1.49 0 2.7 1.192 2.7 2.662S7.791 12 6.3 12H0V5.663C0 4.193 1.209 3 2.7 3Z" clip-rule="evenodd"/>
+  <defs>
+    <radialGradient id="a" cx="0" cy="0" r="1" gradientTransform="matrix(-1.54236 7.07838 -10.231 -2.15602 4.627 5.022)" gradientUnits="userSpaceOnUse">
+      <stop offset=".106" stop-color="#FE7B02"/>
+      <stop offset=".394" stop-color="#FE3F21"/>
+      <stop offset=".608" stop-color="#F858BC"/>
+      <stop offset=".929" stop-color="#575ECF"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+</span>
+	</a>
+	
+	<span id="lovable-badge-divider" aria-hidden="true"></span>
+	
+	<button 
+		id="lovable-badge-close"
+		aria-label="Dismiss"
+		title="Dismiss"
+		type="button">
+		<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true">
+			<path d="M10.646 4.646a.5.5 0 1 1 .707.708L8.707 8l2.646 2.646a.5.5 0 1 1-.707.707L8 8.707l-2.646 2.646a.5.5 0 1 1-.708-.707L7.293 8 4.646 5.354a.5.5 0 1 1 .708-.708L8 7.293l2.646-2.647Z"/>
+		</svg>
+	</button>
+</aside>
+<script>
+	(() => {
+		if (window.self !== window.top || navigator.userAgent.includes('puppeteer')) {
+			const badge = document.querySelector('#lovable-badge');
+			if (badge) {
+				badge.style.display = 'none';
+			}
+			return;
+		}
+
+		const closeButton = document.querySelector('#lovable-badge-close');
+		if (closeButton) {
+			closeButton.addEventListener('click', function(event) {
+				event.preventDefault();
+				event.stopPropagation();
+				const badge = document.querySelector('#lovable-badge');
+				if (badge) {
+					badge.classList.add('closing');
+					setTimeout(function() {
+						if (badge) {
+							badge.style.display = 'none';
+						}
+					}, 240);
+				}
+			});
+		}
+	})();
+</script>
+</body></html>
